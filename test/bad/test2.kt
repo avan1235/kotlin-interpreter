@@ -1,0 +1,1 @@
+// Empty program definition is not valid program definition

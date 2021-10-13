@@ -1,0 +1,173 @@
+-- Programs ------------------------------------------------
+
+entrypoints         Program ;
+
+ProgramDef.         Program ::= [Def] ;
+
+separator nonempty  Def "" ;
+
+separator           Arg "," ;
+
+TypedIdent.         Arg ::= Ident ":" Type ;
+
+-- Declarations and Definitions ----------------------------
+
+DDefFun.	 Def ::= "fun" Ident "(" [Arg] ")" ":" Type Block ;
+
+DDefVar.     Def ::= "var" Ident ":" Type "=" Expr ";" ;
+
+DDefVal.     Def ::= "val" Ident ":" Type "=" Expr ";" ;
+
+DDeclVar.    Decl ::= "var" Ident ":" Type ";" ;
+
+DDeclVal.    Decl ::= "val" Ident ":" Type ";" ;
+
+DDDef.       DefDecl ::= Def ;
+
+DDDecl.      DefDecl ::= Decl ;
+
+-- Statements ----------------------------------------------
+
+SBlock.           Block ::= "{" [Stmt] "}" ;
+
+separator         Stmt "" ;
+
+SSingle.          CtrlStructBody ::= Stmt ;
+
+SMulti.           CtrlStructBody ::= Block ;
+
+SEmpty.           Stmt ::= ";" ;
+
+SBlockRun.        Stmt ::= "run" Block ";" ;
+
+SDefDecl.         Stmt ::= DefDecl ;
+
+SAss.             Stmt ::= Ident "=" Expr  ";" ;
+
+SAssArr.          Stmt ::= Ident "[" Expr "]" "=" Expr  ";" ;
+
+SIncr.            Stmt ::= Ident "++"  ";" ;
+
+SDecr.            Stmt ::= Ident "--"  ";" ;
+
+SRet.             Stmt ::= "return" Expr ";" ;
+
+SURet.            Stmt ::= "return" ";" ;
+
+SYield.           Stmt ::= "yield" "(" Expr ")" ";" ;
+
+SBreak.           Stmt ::= "break" ";" ;
+
+SContinue.        Stmt ::= "continue" ";" ;
+
+SIf.              Stmt ::= "if" "(" Expr ")" CtrlStructBody  ;
+
+SIfElse.          Stmt ::= "if" "(" Expr ")" CtrlStructBody "else" CtrlStructBody ;
+
+SWhile.           Stmt ::= "while" "(" Expr ")" CtrlStructBody ;
+
+SForRangeStep.    Stmt ::= "for" "(" Arg "in" Expr "until" Expr "step" Expr ")" CtrlStructBody ;
+
+SForRange.        Stmt ::= "for" "(" Arg "in" Expr "until" Expr ")" CtrlStructBody ;
+
+SForClosedRange.  Stmt ::= "for" "(" Arg "in" Expr ".." Expr ")" CtrlStructBody ;
+
+SForExpr.         Stmt ::= "for" "(" Arg "in" Expr ")" CtrlStructBody ;
+
+SExp.             Stmt ::= Expr  ";" ;
+
+-- Types ---------------------------------------------------
+
+TInt.       Type ::= "Int" ;
+
+TString.    Type ::= "String" ;
+
+TBoolean.   Type ::= "Boolean" ;
+
+TUnit.      Type ::= "Unit" ;
+
+TSequence.  Type ::= "Sequence" "<" Type ">" ;
+
+TArray.     Type ::= "Array" "<" Type ">" ;
+
+TFun.       Type ::= "(" [Type] ")" "->" Type ;
+
+separator   Type "," ;
+
+-- Expressions ---------------------------------------------
+
+EVarVal.        Expr6 ::= Ident ;
+
+EFun.           Expr6 ::= "::" Ident ;
+
+EArrayGet.      Expr6 ::= Ident "[" Expr "]" ;
+
+ELitInt.        Expr6 ::= Integer ;
+
+ELitTrue.       Expr6 ::= "true" ;
+
+ELitFalse.      Expr6 ::= "false" ;
+
+ELitUnit.       Expr6 ::= "Unit" ;
+
+EApp.           Expr6 ::= Ident "(" [Expr] ")" ;
+
+ESeq.           Expr6 ::= "sequence" "<" Type ">" Block ;
+
+EArray.         Expr6 ::= "arrayOf" "<" Type ">" "(" [Expr] ")" ;
+
+EArrayInit.     Expr6 ::= "Array" "<" Type ">" "(" Expr "," Expr ")" ;
+
+EArraySize.     Expr6 ::= Ident "." "size" ;
+
+EString.        Expr6 ::= String ;
+
+EFunDef.	    Expr6 ::= "fun" "(" [Arg] ")" ":" Type Block ;
+
+ENeg.           Expr5 ::= "-" Expr6 ;
+
+ENot.           Expr5 ::= "!" Expr6 ;
+
+EMul.           Expr4 ::= Expr4 MulOp Expr5 ;
+
+EAdd.           Expr3 ::= Expr3 AddOp Expr4 ;
+
+ERel.           Expr2 ::= Expr2 RelOp Expr3 ;
+
+EAnd.           Expr1 ::= Expr2 "&&" Expr1 ;
+
+EOr.            Expr ::= Expr1 "||" Expr ;
+
+coercions       Expr 6 ;
+
+separator       Expr "," ;
+
+-- Operators -----------------------------------------------
+
+OPlus.      AddOp ::= "+" ;
+
+OMinus.     AddOp ::= "-" ;
+
+OTimes.     MulOp ::= "*" ;
+
+ODiv.       MulOp ::= "/" ;
+
+OMod.       MulOp ::= "%" ;
+
+OLe.        RelOp ::= "<" ;
+
+OLeq.       RelOp ::= "<=" ;
+
+OGt.        RelOp ::= ">" ;
+
+OGtq.       RelOp ::= ">=" ;
+
+OEqu.       RelOp ::= "==" ;
+
+ONEqu.      RelOp ::= "!=" ;
+
+-- comments ------------------------------------------------
+
+comment    "//" ;
+
+comment    "/*" "*/" ;
