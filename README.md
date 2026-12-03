@@ -3,7 +3,7 @@
 This project provides an implementation of Kotlin language interpreter written in Haskell.
 It uses simplified grammar of Kotlin language expressed in BNF that requires usage of 
 semicolons after each statement and contains only subset of functionalities of Kotlin language.
-Anyway, the number of programs that can be executed with the interpreter is pretty bug, see to 
+Anyway, the number of programs that can be executed with the interpreter is pretty big, see to 
 the [samples](./samples) to see what can be actually achieved using this port of Kotlin language. 🕶
 
 ## Documentation
